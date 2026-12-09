@@ -50,5 +50,6 @@ pressure() {
 p=$!
 [ "$WATCH" = 1 ] && $t/watch.sh $p &
 [ "$PROF" = 1 ] && $t/prof.sh $p &
+[ "$FPROBE" = 1 ] && $t/fprobe.py $p &
 for x in $PRESSURE; do pressure $(echo $x | tr :- ' ') & done
 wait
